@@ -1,0 +1,62 @@
+{
+  "name": "@classytic/revenue-workspace",
+  "version": "0.0.25",
+  "private": true,
+  "description": "Revenue management monorepo - Core + Providers",
+  "type": "module",
+  "workspaces": [
+    "revenue",
+    "revenue-manual",
+    "revenue-stripe",
+    "revenue-bd"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "npm run clean --workspaces --if-present",
+    "typecheck": "tsc --noEmit",
+    "version:patch": "npm version patch --workspaces",
+    "version:minor": "npm version minor --workspaces",
+    "version:major": "npm version major --workspaces",
+    "version:patch:revenue": "npm version patch --workspace=@classytic/revenue",
+    "version:patch:manual": "npm version patch --workspace=@classytic/revenue-manual",
+    "test:pack": "npm pack --workspaces",
+    "publish:revenue": "npm publish --workspace=@classytic/revenue --access public",
+    "publish:revenue-manual": "npm publish --workspace=@classytic/revenue-manual --access public",
+    "publish:all": "npm run publish:revenue && npm run publish:revenue-manual",
+    "prepublish:check": "echo '⚠️  Remember to: 1) Unlink packages 2) Test with npm pack 3) Git commit version changes'",
+    "push": "classytic-push"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "revenue",
+    "monetization",
+    "subscription",
+    "payment"
+  ],
+  "author": "Classytic <classytic.dev@gmail.com> (https://github.com/classytic)",
+  "contributors": [
+    "Sadman Chowdhury (https://github.com/siam923)"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/classytic/revenue.git"
+  },
+  "devDependencies": {
+    "@classytic/dev-tools": "^0.2.1",
+    "@classytic/mongokit": "^3.47.0",
+    "@classytic/primitives": "^0.39.0",
+    "@classytic/repo-core": "^0.39.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "mongodb-memory-server": "^11.3.0",
+    "mongoose": "^9.12.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "@classytic/revenue",
+  "version": "2.17.0",
+  "description": "Payment lifecycle engine — transactions, subscriptions, escrow, settlements, commissions. MongoKit-powered, Arc-compatible, framework-agnostic.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "keywords": [
+    "revenue",
+    "monetization",
+    "subscription",
+    "payment",
+    "saas",
+    "billing",
+    "recurring",
+    "gateway",
+    "webhook",
+    "stripe",
+    "sslcommerz",
+    "bkash",
+    "transaction",
+    "escrow",
+    "hold",
+    "release",
+    "split",
+    "affiliate",
+    "commission",
+    "marketplace",
+    "mongokit",
+    "arc",
+    "typescript"
+  ],
+  "author": "Classytic <classytic.dev@gmail.com> (https://github.com/classytic)",
+  "contributors": [
+    "Sadman Chowdhury (https://github.com/siam923)"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/classytic/revenue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/classytic/revenue/issues"
+  },
+  "homepage": "https://github.com/classytic/revenue#readme",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "test": "cd .. && vitest run",
+    "release:push": "node -e \"require('child_process').execSync('npm run push -- main',{cwd:require('node:path').resolve('..'),stdio:'inherit'})\"",
+    "release:tag": "node -e \"const v=require('./package.json').version,p=require('node:path').resolve('..'),{execSync:e}=require('child_process'),r=c=>e(c,{cwd:p,stdio:'inherit'});r('git tag -a revenue-v'+v+' -m revenue-v'+v);r('npm run push -- revenue-v'+v)\"",
+    "release": "npm run release:push && npm run release:tag && npm publish"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./schemas": {
+      "types": "./dist/validators/index.d.mts",
+      "default": "./dist/validators/index.mjs"
+    },
+    "./enums": {
+      "types": "./dist/enums/index.d.mts",
+      "default": "./dist/enums/index.mjs"
+    },
+    "./events": {
+      "types": "./dist/events/index.d.mts",
+      "default": "./dist/events/index.mjs"
+    },
+    "./providers": {
+      "types": "./dist/providers/index.d.mts",
+      "default": "./dist/providers/index.mjs"
+    },
+    "./bridges": {
+      "types": "./dist/bridges/index.d.mts",
+      "default": "./dist/bridges/index.mjs"
+    },
+    "./repositories": {
+      "types": "./dist/repositories/create-repositories.d.mts",
+      "default": "./dist/repositories/create-repositories.mjs"
+    },
+    "./utils": {
+      "types": "./dist/shared/index.d.mts",
+      "default": "./dist/shared/index.mjs"
+    },
+    "./core": {
+      "types": "./dist/core/state-machines.d.mts",
+      "default": "./dist/core/state-machines.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@classytic/mongokit": ">=3.47.0",
+    "@classytic/primitives": ">=0.39.0",
+    "@classytic/repo-core": ">=0.39.0",
+    "@classytic/tax-core": ">=0.7.0",
+    "@classytic/validation": ">=0.6.0",
+    "mongoose": ">=9.13.1",
+    "zod": ">=4.6.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@classytic/dev-tools": "^0.2.1",
+    "@classytic/mongokit": "^3.47.0",
+    "@classytic/revenue-manual": "^1.0.1",
+    "@classytic/primitives": "^0.39.0",
+    "@classytic/repo-core": "^0.39.0",
+    "@classytic/tax-core": ">=0.7.0",
+    "@classytic/validation": ">=0.6.0",
+    "@types/node": "^26.6.6",
+    "mongoose": "^9.13.1",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.5",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}
